@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vamsi Poola | Data Science & AI Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfolio of Vamsi Poola - MSc Data Science student with experience in AI, Machine Learning, LLMs, FastAPI, FAISS, and cloud deployment."
+  />
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-alt: #020617;
+      --card: #020617;
+      --accent: #22d3ee;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --accent-strong: #06b6d4;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border-subtle: #1e293b;
+      --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.9);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --transition-fast: 0.18s ease-out;
+      --transition-med: 0.25s ease;
+      --max-width: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top, #0f172a 0, #020617 45%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: radial-gradient(circle at top, rgba(15,23,42,0.98), rgba(2,6,23,0.96));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: radial-gradient(circle at 0 0, #22d3ee, #1d4ed8);
+      box-shadow: 0 0 0 2px rgba(15,23,42,0.9),
+        0 14px 30px rgba(15, 23, 42, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 0.9rem;
+      color: #e0f2fe;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.8rem;
+      border-radius: var(--radius-pill);
+      color: #e5e7f5;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background var(--transition-fast),
+        border-color var(--transition-fast),
+        transform 0.08s ease-out;
+    }
+
+    .nav-link:hover {
+      background: rgba(15,23,42,0.98);
+      border-color: rgba(148,163,184,0.5);
+      transform: translateY(-1px);
+    }
+
+    .nav-link--primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #020617;
+      font-weight: 500;
+      box-shadow: 0 10px 26px rgba(34,211,238,0.45);
+    }
+
+    .nav-link--primary:hover {
+      border-color: transparent;
+      box-shadow: 0 18px 40px rgba(34,211,238,0.55);
+    }
+
+    /* HERO */
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      padding: 3.2rem 0 2.7rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 4vw, 2.7rem);
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(135deg, #22d3ee, #a855f7);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.97rem;
+      color: var(--muted);
+      max-width: 34rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .pill {
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.95);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #d1d5db;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.18);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .btn {
+      padding: 0.7rem 1.35rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background var(--transition-med),
+        transform 0.08s ease-out,
+        box-shadow var(--transition-med),
+        border-color var(--transition-med);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #020617;
+      box-shadow: 0 14px 32px rgba(34,211,238,0.48);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 55px rgba(34,211,238,0.55);
+    }
+
+    .btn-ghost {
+      background: rgba(15,23,42,0.98);
+      border-color: rgba(148,163,184,0.5);
+      color: #e5e7eb;
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-icon {
+      font-size: 1rem;
+      transition: transform 0.15s ease-out;
+    }
+
+    .btn-primary:hover .btn-icon {
+      transform: translateX(3px);
+    }
+
+    .hero-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .hero-meta strong {
+      color: #e5e7eb;
+    }
+
+    /* HERO SIDE CARD */
+    .hero-card {
+      background: radial-gradient(circle at top left, #0f172a, #020617);
+      border-radius: 24px;
+      border: 1px solid rgba(148,163,184,0.35);
+      box-shadow: var(--shadow-soft);
+      padding: 1.25rem 1.1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(34,211,238,0.16), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(129,140,248,0.18), transparent 60%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      gap: 0.7rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .hero-card-chip {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: rgba(15,23,42,0.95);
+      border: 1px solid rgba(148,163,184,0.7);
+      white-space: nowrap;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: rgba(15,23,42,0.98);
+      border: 1px solid rgba(148,163,184,0.45);
+    }
+
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .metric-card {
+      background: rgba(15,23,42,0.98);
+      border-radius: 15px;
+      border: 1px solid rgba(148,163,184,0.4);
+      padding: 0.65rem 0.8rem;
+    }
+
+    .metric-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .metric-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .metric-pill {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .highlight-banner {
+      margin-top: 0.3rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 14px;
+      background: rgba(34,197,94,0.14);
+      border: 1px solid rgba(34,197,94,0.6);
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .highlight-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 2.5rem 0 0;
+    }
+
+    .section-header {
+      margin-bottom: 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 26rem;
+    }
+
+    /* CARDS & GRIDS */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 650px) {
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: rgba(15,23,42,0.98);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148,163,184,0.3);
+      padding: 0.9rem 1rem 1rem;
+      box-shadow: 0 16px 40px rgba(15,23,42,0.95);
+      transition: transform var(--transition-med),
+        border-color var(--transition-med),
+        box-shadow var(--transition-med);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34,211,238,0.7);
+      box-shadow: 0 22px 55px rgba(15,23,42,1);
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .card-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-body {
+      font-size: 0.83rem;
+      color: #d1d5db;
+      margin-bottom: 0.55rem;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+      background: rgba(15,23,42,0.98);
+      border: 1px solid rgba(148,163,184,0.4);
+    }
+
+    /* TWO-COLUMN GRIDS */
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+      gap: 1.7rem;
+    }
+
+    @media (max-width: 900px) {
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .panel {
+      background: rgba(15,23,42,0.98);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148,163,184,0.35);
+      padding: 1rem 1rem;
+    }
+
+    .panel p {
+      font-size: 0.88rem;
+      color: #d1d5db;
+    }
+
+    .panel p + p {
+      margin-top: 0.6rem;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 650px) {
+      .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .skills-card {
+      background: rgba(15,23,42,0.98);
+      border-radius: 15px;
+      border: 1px solid rgba(148,163,184,0.35);
+      padding: 0.8rem 0.9rem;
+    }
+
+    .skills-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .skills-list {
+      list-style: none;
+      padding-left: 0;
+      font-size: 0.8rem;
+      color: #d1d5db;
+    }
+
+    .skills-list li + li {
+      margin-top: 0.12rem;
+    }
+
+    /* TIMELINE SIMPLE */
+    .edu-item + .edu-item {
+      margin-top: 0.7rem;
+      border-top: 1px dashed rgba(148,163,184,0.3);
+      padding-top: 0.7rem;
+    }
+
+    .edu-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .edu-inst {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .edu-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    /* CONTACT */
+    .contact-card {
+      margin-top: 1rem;
+      background: radial-gradient(circle at top left, rgba(34,211,238,0.17), #020617);
+      border-radius: 18px;
+      border: 1px solid rgba(148,163,184,0.45);
+      padding: 1.1rem 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 800px) {
+      .contact-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .contact-text {
+      font-size: 0.86rem;
+      color: #d1d5db;
+    }
+
+    .contact-row {
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+    }
+
+    .contact-row a {
+      color: var(--accent-strong);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-color: rgba(34,211,238,0.7);
+    }
+
+    .contact-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+    }
+
+    .contact-badge {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: rgba(15,23,42,0.98);
+      border: 1px solid rgba(148,163,184,0.45);
+    }
+
+    .contact-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.83rem;
+      align-items: flex-start;
+    }
+
+    .contact-note {
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 2.6rem;
+      padding: 1.5rem 0 1.7rem;
+      border-top: 1px solid rgba(30,64,175,0.7);
+      background: radial-gradient(circle at bottom, rgba(15,23,42,0.96), #020617);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.8rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .footer-links a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+
+<body>
+<div class="page">
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-brand">
+        <div class="avatar">VP</div>
+        <div class="brand-text">
+          <div class="brand-name">Vamsi Poola</div>
+          <div class="brand-tagline">Data Science · AI · LLMs</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#certs" class="nav-link">Certifications</a>
+        <a href="#contact" class="nav-link nav-link--primary">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">AI · Machine Learning · Full-Stack LLM Apps</div>
+          <h1 class="hero-title">
+            I’m <span class="hero-highlight">Vamsi Poola</span>, an MSc Data Science student
+            building AI-powered and LLM-driven applications end-to-end.
+          </h1>
+          <p class="hero-subtitle">
+            I work with Python, FastAPI, LLMs, vector databases, and cloud deployment to
+            build scalable AI systems like document portals, e-commerce chat assistants,
+            and data analytics platforms.
+          </p>
+
+          <div class="pill-row">
+            <div class="pill">
+              <span class="pill-dot"></span>
+              MSc Data Science · Liverpool Hope University
+            </div>
+            <div class="pill">Python · FastAPI · FAISS · AstraDB</div>
+            <div class="pill">LLMs · RAG · LangChain · LangGraph</div>
+            <div class="pill">450+ LeetCode problems · 12 badges</div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              View my projects
+              <span class="btn-icon">↗</span>
+            </a>
+            <a href="#contact" class="btn btn-ghost">
+              Let’s work together
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <strong>Focus areas:</strong> Generative AI · LLM Applications ·
+            Machine Learning · NLP · Data Pipelines · Cloud & CI/CD
+          </div>
+        </div>
+
+        <!-- HERO SIDE CARD -->
+        <aside class="hero-card">
+          <div class="hero-card-inner">
+            <div class="hero-card-header">
+              <div>
+                <div class="hero-card-title">Snapshot</div>
+                <div class="card-meta" style="font-size:0.76rem;color:var(--muted);">
+                  AI, ML & full-stack experience with production-style projects
+                </div>
+              </div>
+              <div class="hero-card-chip">Open to internships & roles</div>
+            </div>
+
+            <div class="tag-row">
+              <span class="tag">Python</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">LLMs</span>
+              <span class="tag">RAG</span>
+              <span class="tag">FAISS</span>
+              <span class="tag">AstraDB</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">AWS ECS</span>
+            </div>
+
+            <div class="hero-card-grid">
+              <div class="metric-card">
+                <div class="metric-label">Current</div>
+                <div class="metric-value">MSc Data Science</div>
+                <div class="metric-pill">Liverpool, United Kingdom</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Background</div>
+                <div class="metric-value">B.Tech CSE (Data Science)</div>
+                <div class="metric-pill">First class honour</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Core Strength</div>
+                <div class="metric-value">AI & ML + Backend</div>
+                <div class="metric-pill">LLMs · APIs · Data</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Problem Solving</div>
+                <div class="metric-value">450+ LeetCode</div>
+                <div class="metric-pill">Algorithms & DSA</div>
+              </div>
+            </div>
+
+            <div class="highlight-banner">
+              <span class="highlight-dot"></span>
+              <span>
+                Experienced with <strong>end-to-end AI solutions</strong>:
+                from data preprocessing and model design to deployment with
+                containers and CI/CD.
+              </span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Skills</div>
+            <h2 class="section-title">Tech stack & strengths</h2>
+          </div>
+          <p class="section-subtitle">
+            From mathematical foundations to deep learning and deployment, these
+            are the tools and concepts I use to build real-world AI systems.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skills-card">
+            <div class="skills-title">Programming Languages</div>
+            <ul class="skills-list">
+              <li>Python</li>
+              <li>C++</li>
+              <li>C</li>
+            </ul>
+          </div>
+
+          <div class="skills-card">
+            <div class="skills-title">Machine Learning</div>
+            <ul class="skills-list">
+              <li>Supervised & Unsupervised Learning</li>
+              <li>Model Evaluation & Metrics</li>
+              <li>Feature Engineering & EDA</li>
+            </ul>
+          </div>
+
+          <div class="skills-card">
+            <div class="skills-title">Deep Learning</div>
+            <ul class="skills-list">
+              <li>Neural Networks (ANNs)</li>
+              <li>CNNs & RNNs</li>
+              <li>Transfer Learning</li>
+            </ul>
+          </div>
+
+          <div class="skills-card">
+            <div class="skills-title">NLP & Generative AI</div>
+            <ul class="skills-list">
+              <li>Text Classification & Sentiment Analysis</li>
+              <li>Tokenization & Word Embeddings</li>
+              <li>LLMs, RAG pipelines, Chatbot Development</li>
+            </ul>
+          </div>
+
+          <div class="skills-card">
+            <div class="skills-title">LLM & AI Frameworks</div>
+            <ul class="skills-list">
+              <li>LangChain & LangGraph</li>
+              <li>ChatGroq & Google Generative AI</li>
+              <li>RAG with FAISS & Vector Databases</li>
+            </ul>
+          </div>
+
+          <div class="skills-card">
+            <div class="skills-title">Libraries & Data Tools</div>
+            <ul class="skills-list">
+              <li>Scikit-learn · TensorFlow · PyTorch</li>
+              <li>Pandas · NumPy</li>
+              <li>Matplotlib · Seaborn</li>
+            </ul>
+          </div>
+
+          <div class="skills-card">
+            <div class="skills-title">Backend & Data</div>
+            <ul class="skills-list">
+              <li>FastAPI</li>
+              <li>MySQL</li>
+              <li>AstraDB (vector store)</li>
+            </ul>
+          </div>
+
+          <div class="skills-card">
+            <div class="skills-title">Cloud & DevOps</div>
+            <ul class="skills-list">
+              <li>Microsoft Azure</li>
+              <li>Docker</li>
+              <li>CI/CD pipelines · AWS ECS (deployment)</li>
+            </ul>
+          </div>
+
+          <div class="skills-card">
+            <div class="skills-title">Math for Data Science</div>
+            <ul class="skills-list">
+              <li>Linear Algebra & Calculus</li>
+              <li>Probability & Statistics</li>
+              <li>Analytical & Logical Reasoning</li>
+            </ul>
+          </div>
+
+          <div class="skills-card">
+            <div class="skills-title">Tools & Platforms</div>
+            <ul class="skills-list">
+              <li>VS Code</li>
+              <li>Jupyter Notebook · Google Colab</li>
+              <li>Git & GitHub</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Projects</div>
+            <h2 class="section-title">Selected AI & Data Projects</h2>
+          </div>
+          <p class="section-subtitle">
+            A few examples of how I apply LLMs, ML, and data analysis to build
+            practical, scalable solutions.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Project 1 -->
+          <article class="card">
+            <h3 class="card-title">E-commerce Product Assistant (AI Chatbot)</h3>
+            <div class="card-meta">
+              Python · ChatGroq · Google Generative AI · AstraDB · RAG · Streamlit · MCP
+            </div>
+            <p class="card-body">
+              Built an AI-powered chatbot that lets customers interactively query
+              product prices and details. Implemented a corrective RAG workflow
+              with agentic pipelines for dynamic question refinement and improved
+              response quality.
+            </p>
+            <div class="card-tags">
+              <span class="card-tag">LLMs</span>
+              <span class="card-tag">RAG</span>
+              <span class="card-tag">Vector DB</span>
+              <span class="card-tag">E-commerce</span>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card">
+            <h3 class="card-title">Document Portal (Full-Stack LLM App)</h3>
+            <div class="card-meta">
+              Python · FastAPI · ChatGroq · Google Generative AI · FAISS · HTML/CSS · AWS ECS · CI/CD
+            </div>
+            <p class="card-body">
+              Developed a full-stack portal that allows users to upload documents,
+              analyse them with LLMs, compare content, and chat with their data.
+              Used GoogleGenerativeAIEmbeddings with FAISS for accurate similarity
+              search and deployed the FastAPI backend on AWS ECS via CI/CD.
+            </p>
+            <div class="card-tags">
+              <span class="card-tag">FastAPI</span>
+              <span class="card-tag">FAISS</span>
+              <span class="card-tag">Cloud Deployment</span>
+              <span class="card-tag">LLM Apps</span>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="card">
+            <h3 class="card-title">Zomato Restaurant Data Analysis (EDA)</h3>
+            <div class="card-meta">
+              Python · Pandas · NumPy · Matplotlib · Seaborn
+            </div>
+            <p class="card-body">
+              Performed exploratory data analysis on 9,500+ restaurants to study
+              cuisines, ratings, pricing, and online delivery trends. Cleaned and
+              merged datasets, handled missing values, and visualised insights
+              using charts and heatmaps to highlight key business trends.
+            </p>
+            <div class="card-tags">
+              <span class="card-tag">EDA</span>
+              <span class="card-tag">Data Cleaning</span>
+              <span class="card-tag">Visualisation</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION + COMPETITIVE PROGRAMMING -->
+    <section id="education">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Background</div>
+            <h2 class="section-title">Education & Problem Solving</h2>
+          </div>
+          <p class="section-subtitle">
+            Formal training in data science and computer science, complemented
+            by consistent practice in algorithms and coding.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="edu-item">
+              <div class="edu-title">M.Sc. Data Science (pursuing)</div>
+              <div class="edu-inst">Liverpool Hope University · Liverpool, UK</div>
+              <div class="edu-meta">Jan 2025 – Present</div>
+              <p style="margin-top:0.4rem;font-size:0.83rem;color:#d1d5db;">
+                Building advanced skills in data science, AI, and machine learning
+                while working on practical, project-based coursework.
+              </p>
+            </div>
+
+            <div class="edu-item">
+              <div class="edu-title">B.Tech Computer Science & Data Science</div>
+              <div class="edu-inst">CMR Technical Campus · Hyderabad, India</div>
+              <div class="edu-meta">Aug 2020 – May 2024 · First class honour</div>
+              <p style="margin-top:0.4rem;font-size:0.83rem;color:#d1d5db;">
+                Developed a strong foundation in CS, data science, algorithms,
+                and mathematics, preparing for advanced AI and ML work.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="font-size:0.92rem;font-weight:600;margin-bottom:0.5rem;">
+              Competitive Programming & LeetCode
+            </h3>
+            <p>
+              I actively sharpen my problem-solving skills through coding
+              platforms, focusing on algorithms and data structures.
+            </p>
+            <p style="margin-top:0.5rem;">
+              <strong>Highlights:</strong>
+            </p>
+            <ul class="skills-list" style="margin-top:0.2rem;">
+              <li>Solved <strong>450+ LeetCode problems</strong></li>
+              <li>Earned <strong>12 LeetCode badges</strong></li>
+              <li>Regular practice of arrays, DP, graphs, trees, and more</li>
+            </ul>
+            <p style="margin-top:0.6rem;font-size:0.82rem;color:var(--muted);">
+              <!-- Replace # with your real profile links -->
+              You can add your LeetCode and GitHub profile links here in the code
+              (for example:
+              <code>href="https://leetcode.com/your-username"</code>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certs">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Certifications</div>
+            <h2 class="section-title">Courses & Continuous Learning</h2>
+          </div>
+          <p class="section-subtitle">
+            I complement my formal education with structured online learning
+            focused on practical, industry-relevant skills.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3 class="card-title">
+              Complete Data Science, Machine Learning, Deep Learning & NLP Bootcamp
+            </h3>
+            <div class="card-meta">
+              Udemy · Instructor: Krish Naik
+            </div>
+            <p class="card-body">
+              End-to-end coverage of data science workflows, from data processing
+              and ML models to deep learning and NLP tasks.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">
+              Complete Data Analyst Bootcamp: Basics to Advanced
+            </h3>
+            <div class="card-meta">
+              Udemy · Instructor: Krish Naik
+            </div>
+            <p class="card-body">
+              Focused on data analysis, visualisation, and deriving insights from
+              real-world datasets using Python tools.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">
+              Mathematics: Basics to Advanced for Data Science & Generative AI
+            </h3>
+            <div class="card-meta">
+              Udemy · Instructor: Krish Naik
+            </div>
+            <p class="card-body">
+              Strengthened mathematical foundations—linear algebra, calculus,
+              probability, and statistics—specifically tailored for AI and
+              generative models.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Contact</div>
+            <h2 class="section-title">Let’s build something</h2>
+          </div>
+          <p class="section-subtitle">
+            I’m open to roles, projects, and collaborations in AI, data science,
+            ML engineering, and full-stack LLM applications.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <p class="contact-text">
+              Whether you’re looking for someone to build an AI-powered product,
+              design a data pipeline, or explore LLM integrations, I’d be happy
+              to discuss how I can help.
+            </p>
+            <div class="contact-row">
+              <strong>Email:</strong>
+              <a href="mailto:poolavamsi7@gmail.com">poolavamsi7@gmail.com</a>
+            </div>
+            <div class="contact-row">
+              <strong>Phone (UK):</strong> 07553389801
+            </div>
+            <div class="contact-row">
+              <strong>Location:</strong> Liverpool, United Kingdom
+            </div>
+            <div class="contact-row">
+              <!-- Replace # with your real profile URLs -->
+              <strong>Profiles:</strong>
+              <a href="#" title="Add your LinkedIn URL in the HTML">
+                LinkedIn
+              </a> ·
+              <a href="#" title="Add your GitHub URL in the HTML">
+                GitHub
+              </a> ·
+              <a href="#" title="Add your LeetCode URL in the HTML">
+                LeetCode
+              </a>
+            </div>
+
+            <div class="contact-badges">
+              <span class="contact-badge">AI & ML Engineering</span>
+              <span class="contact-badge">LLM Applications</span>
+              <span class="contact-badge">Data Science</span>
+              <span class="contact-badge">Backend & APIs</span>
+            </div>
+          </div>
+
+          <div class="contact-cta">
+            <div><strong>How to reach me quickly:</strong></div>
+            <p class="contact-note">
+              • Email me with a brief description of your project or role.<br />
+              • If relevant, share tech stack, timelines, and goals.<br />
+              • I’ll respond with my thoughts and next steps.
+            </p>
+            <a href="mailto:poolavamsi7@gmail.com" class="btn btn-primary">
+              Email Vamsi
+              <span class="btn-icon">✉</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Vamsi Poola. All rights reserved.</div>
+      <div class="footer-links">
+        <span>Built with HTML &amp; CSS</span>
+        <span>AI · Data Science · LLM Engineering</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Set current year
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
